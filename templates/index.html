@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Digital Portfolio: House Price Prediction</title>
+    <style>
+        :root { --primary: #2563eb; --dark: #1e293b; --light: #f8fafc; --accent: #10b981; --text: #334155; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--light); color: var(--text); line-height: 1.6; }
+        header { background: linear-gradient(135deg, var(--dark), #0f172a); color: white; padding: 3rem 2rem; text-align: center; }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #3b82f6; }
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+        .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        h2 { border-left: 4px solid var(--primary); padding-left: 0.5rem; margin-bottom: 1rem; color: var(--dark); }
+        .tech-badge { display: inline-block; background: #e2e8f0; color: var(--dark); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin: 0.25rem; }
+        .tech-badge.py { background: #fef08a; color: #713f12; }
+        .tech-badge.ml { background: #bbf7d0; color: #14532d; }
+        .tech-badge.web { background: #bfdbfe; color: #1e3a8a; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; margin-top: 1rem; }
+        .live-preview { background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 1.5rem; text-align: center; }
+        .form-group { margin-bottom: 1rem; text-align: left; }
+        label { display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.9rem; }
+        input, select { width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; }
+        button { background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: 600; width: 100%; margin-top: 1rem; }
+        button:hover { background: #1d4ed8; }
+        #result { margin-top: 1.5rem; font-size: 1.25rem; font-weight: bold; color: var(--accent); }
+        .sr-only { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+        .error { color: #b91c1c; margin-top: 0.5rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>House Price Prediction Platform</h1>
+        <p>An End-to-End Machine Learning Capstone Project Pipeline</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            
+            <div>
+                <section class="card">
+                    <h2>Project Synopsis & Problem Solver</h2>
+                    <p>This system predicts the market price of houses based on critical structural attributes. The model interprets patterns from historical real estate data to understand how varying parameters affect pricing valuations. By deploying this system as an accessible tool, it removes human emotional bias and offers data-driven pricing transparency for buyers, sellers, and real estate agents.</p>
+                </section>
+
+                <section class="card">
+                    <h2>Step 1: The Machine Learning Core (Python)</h2>
+                    <p>This back-end Python logic trains an optimized regression pipeline using <code>Scikit-Learn</code> and exports a serialized artifact.</p>
+                </section>
+
+                <section class="card">
+                    <h2>Step 2: Deployment Application Interface (Python Flask)</h2>
+                    <p>The routing engine maps web browser requests directly to our saved Machine Learning model. Prefer returning JSON for single-page UX.</p>
+                </section>
+            </div>
+
+            <div>
+                <section class="card">
+                    <h2>Technology Stack</h2>
+                    <div>
+                        <span class="tech-badge py">Python 3.x</span>
+                        <span class="tech-badge ml">Pandas & NumPy</span>
+                        <span class="tech-badge ml">Scikit-Learn</span>
+                        <span class="tech-badge web">HTML5 / CSS3</span>
+                        <span class="tech-badge web">JavaScript (ES6)</span>
+                        <span class="tech-badge py">Flask / Django</span>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Simulation Sandbox</h2>
+                    <p style="font-size:0.85rem; margin-bottom:1rem; color:#64748b;">Live interactive prototype that sends values to the server and displays results.</p>
+                    <div class="live-preview">
+                        <form id="predict-form" aria-label="House price prediction form" novalidate>
+                            <div class="form-group">
+                                <label for="area">Total Square Feet</label>
+                                <input type="number" id="area" name="area" value="1500" min="0" step="1" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="beds">Bedrooms</label>
+                                <select id="beds" name="beds" required>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3" selected>3</option>
+                                    <option value="4">4</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="baths">Bathrooms</label>
+                                <select id="baths" name="baths" required>
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Property Age (Years)</label>
+                                <input type="number" id="age" name="age" value="5" min="0" step="1" required />
+                            </div>
+                            <button type="submit" id="submit-btn">Calculate Valuation</button>
+                            <div id="form-error" class="error" role="alert" aria-live="assertive" hidden></div>
+                            <div id="result" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const form = document.getElementById('predict-form');
+            const resultEl = document.getElementById('result');
+            const errorEl = document.getElementById('form-error');
+
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errorEl.hidden = true;
+                resultEl.textContent = '';
+
+                const area = parseFloat(document.getElementById('area').value);
+                const beds = parseFloat(document.getElementById('beds').value);
+                const baths = parseFloat(document.getElementById('baths').value);
+                const age = parseFloat(document.getElementById('age').value);
+
+                if (!Number.isFinite(area) || area <= 0) {
+                    errorEl.textContent = 'Please enter a valid positive area.';
+                    errorEl.hidden = false;
+                    return;
+                }
+
+                const payload = { area, beds, baths, age };
+
+                try {
+                    const resp = await fetch('/predict', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!resp.ok) {
+                        const text = await resp.text();
+                        throw new Error('Server error: ' + (text || resp.status));
+                    }
+
+                    const data = await resp.json();
+                    const predicted = Number(data.prediction);
+                    if (!Number.isFinite(predicted)) throw new Error('Invalid prediction from server');
+
+                    resultEl.textContent = 'Estimated Value: ' + formatCurrency(predicted);
+                } catch (err) {
+                    errorEl.textContent = 'Prediction failed: ' + err.message;
+                    errorEl.hidden = false;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
